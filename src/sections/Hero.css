@@ -13,10 +13,10 @@
   position: absolute;
   inset: 0;
   z-index: -2;
+  /* One cool light behind the 3D scene and a faint warm one low on the left. */
   background:
-    radial-gradient(ellipse 55% 50% at 72% 42%, rgb(91 140 255 / 0.16), transparent 70%),
-    radial-gradient(ellipse 40% 40% at 88% 75%, rgb(157 107 255 / 0.13), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 10% 10%, rgb(79 209 255 / 0.05), transparent 70%);
+    radial-gradient(ellipse 58% 52% at 74% 46%, rgb(86 150 214 / 0.13), transparent 70%),
+    radial-gradient(ellipse 42% 38% at 4% 100%, rgb(255 148 102 / 0.07), transparent 70%);
 }
 
 /* Fade the hero into the page below so the 3D scene has no hard bottom edge. */

@@ -11,8 +11,8 @@
   height: 720px;
   transform: translateX(-50%);
   background:
-    radial-gradient(ellipse at 40% 60%, rgb(91 140 255 / 0.2), transparent 60%),
-    radial-gradient(ellipse at 65% 50%, rgb(157 107 255 / 0.16), transparent 60%);
+    radial-gradient(ellipse at 45% 60%, rgb(86 150 214 / 0.16), transparent 60%),
+    radial-gradient(ellipse 40% 50% at 78% 55%, rgb(255 148 102 / 0.06), transparent 65%);
   pointer-events: none;
   z-index: -1;
 }
