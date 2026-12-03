@@ -76,6 +76,16 @@ export const openSourceProjects: OpenSourceProject[] = [
     pullRequests: prs('grafana/grafana-pathfinder-app'),
   },
   {
+    repo: 'grafana/grafana-zabbix',
+    name: 'grafana-zabbix',
+    language: 'TypeScript',
+    about: 'Zabbix plugin for Grafana.',
+    contributionType: 'Docs',
+    featured: false,
+    highlights: [],
+    pullRequests: prs('grafana/grafana-zabbix'),
+  },
+  {
     repo: 'kornia/kornia',
     name: 'Kornia',
     language: 'Python',
@@ -96,14 +106,14 @@ export const openSourceProjects: OpenSourceProject[] = [
     pullRequests: prs('stac-utils/pystac'),
   },
   {
-    repo: 'konflux-ci/coverport',
+    repo: 'fullsend-ai/coverport',
     name: 'coverport',
     language: 'Go',
     about: 'Coverage collection for containerized applications running in Kubernetes.',
     contributionType: 'Testing',
     featured: false,
     highlights: [],
-    pullRequests: prs('konflux-ci/coverport'),
+    pullRequests: prs('fullsend-ai/coverport'),
   },
   {
     repo: 'micropython/micropython',

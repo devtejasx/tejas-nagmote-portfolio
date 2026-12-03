@@ -10,9 +10,9 @@ import { kornia } from './recognition'
 import { timeline } from './timeline'
 
 describe('open-source data matches GitHub', () => {
-  it('counts 41 merged PRs across 8 projects', () => {
-    expect(totalMergedPullRequests).toBe(41)
-    expect(openSourceProjects).toHaveLength(8)
+  it('counts 50 merged PRs across 9 projects', () => {
+    expect(totalMergedPullRequests).toBe(50)
+    expect(openSourceProjects).toHaveLength(9)
   })
 
   it('keeps the per-project merged counts', () => {
@@ -22,8 +22,9 @@ describe('open-source data matches GitHub', () => {
     expect(counts).toEqual({
       'ng-log': 13,
       'google/benchmark': 7,
-      D2MOO: 8,
-      'grafana-pathfinder-app': 7,
+      D2MOO: 9,
+      'grafana-pathfinder-app': 14,
+      'grafana-zabbix': 1,
       Kornia: 2,
       coverport: 1,
       MicroPython: 1,
@@ -127,7 +128,7 @@ describe('impact stats', () => {
   })
 
   it('shows exactly the five resume figures', () => {
-    expect(stats.map((s) => s.value)).toEqual([41, 8, 413, 13, 7])
+    expect(stats.map((s) => s.value)).toEqual([50, 9, 413, 13, 7])
   })
 })
 
@@ -150,7 +151,7 @@ describe('skill evidence', () => {
     ...projects.map((p) => p.title),
     ...openSourceProjects.map((p) => p.name),
     INTERNSHIP,
-    '41 merged open-source PRs',
+    '50 merged open-source PRs',
   ])
 
   it('only points at real projects and repositories', () => {

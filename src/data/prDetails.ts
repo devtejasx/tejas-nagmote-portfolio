@@ -188,6 +188,12 @@ export const prDetails: Record<string, PrDetail> = {
       'The debugger’s UTF-8 name buffer was sized at exactly 3 bytes per character: one-character names came back empty, CJK names lost their last character, and an empty string wrote a terminator through a null pointer. The unit spawner also had no way to pick a row by id.',
     fix: 'Give the buffer 3 spare bytes so it is never empty, and add “<id>: <name>” labels plus a clamped id input to the monster spawners.',
   },
+  'ThePhrozenKeep/D2MOO#460': {
+    kind: 'Correctness',
+    problem:
+      'UNITS_CanAnimModeUseVelocityModifier was annotated with the 1.13c address of a different function, UNITS_CanAnimModeUseAttackRate.',
+    fix: 'Point it at D2Common.0x6FD80C70, the RVA from the issue rebased on the 1.13c D2Common base the neighbouring functions use.',
+  },
 
   // grafana-pathfinder-app
   'grafana/grafana-pathfinder-app#1687': {
@@ -232,9 +238,59 @@ export const prDetails: Record<string, PrDetail> = {
       'The element picker cleaned dynamic attributes after its uniqueness check, so a saved selector could stop matching the element that was picked.',
     fix: 'Re-check the selector after cleaning and keep the uncleaned one if it is no longer unique; the hover preview now shows the selector a click would record.',
   },
+  'grafana/grafana-pathfinder-app#2495': {
+    kind: 'Correctness',
+    problem:
+      'When the reader performed the last guided action themselves, the guided box stayed on screen in a “done” state until they pressed Close.',
+    fix: 'Dismiss the box as soon as a DOM action completes the final step; Skip and a final no-op step still keep the close-only done box.',
+  },
+  'grafana/grafana-pathfinder-app#2496': {
+    kind: 'Docs',
+    problem:
+      'The AI authoring design doc still said the Assistant tools were gated on a retired CAP aggregation toggle.',
+    fix: 'Name the current pathfinderbackend.ext.grafana.app group and toggle, and add a dated note marking the old spike record as historical.',
+  },
+  'grafana/grafana-pathfinder-app#2497': {
+    kind: 'Correctness',
+    problem:
+      'The guide index declared a “degraded” denominator source that no code path could ever publish.',
+    fix: 'Narrow the type to the one source the content renderer produces and move the round-trip test onto it; counting and publishing are unchanged.',
+  },
+  'grafana/grafana-pathfinder-app#2498': {
+    kind: 'Testing',
+    problem:
+      'The local-cloud E2E path re-compared manifest fields against a catalog built from the same manifest, so the checks could never fail.',
+    fix: 'Remove the dead comparisons, keep the identity and tier checks, and add tests for a local-tier required guide and a stale --repository file.',
+  },
+  'grafana/grafana-pathfinder-app#2499': {
+    kind: 'Feature',
+    problem:
+      'There was no timing for the custom-guide catalogue request through the plugin backend, and no count of locked package milestones.',
+    fix: 'Add a Faro measurement with a closed outcome per real catalogue request and a counter event for locked milestones, both without ids or URLs.',
+  },
+  'grafana/grafana-pathfinder-app#2623': {
+    kind: 'Correctness',
+    problem:
+      'The nl-NL locale was missing 88 keys and still carried 6 obsolete ones, all parked in the parity baseline.',
+    fix: 'Add the missing keys (with Dutch plural forms) as English fallbacks, drop the obsolete ones and prune nl-NL from the baseline.',
+  },
+  'grafana/grafana-pathfinder-app#2624': {
+    kind: 'Correctness',
+    problem:
+      'The sv-SE locale was missing 88 keys and still carried 6 obsolete ones, all parked in the parity baseline.',
+    fix: 'Add the missing keys (with Swedish plural forms) as English fallbacks, drop the obsolete ones and prune sv-SE from the baseline.',
+  },
+
+  // grafana-zabbix
+  'grafana/grafana-zabbix#2668': {
+    kind: 'Docs',
+    problem:
+      'The old versioned /latest/installation/ docs URL still returned 404, because a relative alias on a section index resolves against the parent path.',
+    fix: 'Add absolute aliases for the versioned installation/ and features/ paths, the form other Grafana plugin docs use.',
+  },
 
   // coverport, MicroPython, PySTAC
-  'konflux-ci/coverport#113': {
+  'fullsend-ai/coverport#113': {
     kind: 'Testing',
     problem: 'The coverage-jira-tasks URL helpers had no unit tests.',
     fix: 'Add standard-library unittest coverage for the four helpers, including a regression guard, and run it in CI.',

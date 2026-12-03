@@ -185,10 +185,10 @@ export function OpenSource() {
         >
           <p>
             <strong className="oss__claim">
-              41 merged pull requests across 8 upstream open-source projects
+              50 merged pull requests across 9 upstream open-source projects
             </strong>{' '}
             maintained by external organizations, fixing concurrency, memory-safety and correctness
-            bugs through maintainer code review. 28 of the 41 are in C++ codebases.
+            bugs through maintainer code review. 29 of the 50 are in C++ codebases.
           </p>
         </SectionHeading>
 

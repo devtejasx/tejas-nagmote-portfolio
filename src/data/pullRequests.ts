@@ -1,5 +1,5 @@
 // Generated from `gh search prs --author devtejasx --merged`: every PR merged
-// into an external repository as of 2026-11-14 (own repos and coursework are
+// into an external repository as of 2026-12-04 (own repos and coursework are
 // left out). Every number below resolves to https://github.com/<repo>/pull/<number>.
 
 export interface MergedPullRequest {
@@ -147,6 +147,11 @@ export const mergedPullRequests: Record<string, MergedPullRequest[]> = {
       title: 'Debugger: spawn monsters by id, and fix truncated UTF-8 names',
       mergedAt: '2026-10-13',
     },
+    {
+      number: 460,
+      title: 'Fix the 1.13c address of UNITS_CanAnimModeUseVelocityModifier',
+      mergedAt: '2026-12-03',
+    },
   ],
   'grafana/grafana-pathfinder-app': [
     {
@@ -181,8 +186,42 @@ export const mergedPullRequests: Record<string, MergedPullRequest[]> = {
         'fix(devtools): keep a selector only if cleaning leaves it matching the picked element',
       mergedAt: '2026-11-03',
     },
+    {
+      number: 2496,
+      title: 'docs: mark retired CAP group references as historical',
+      mergedAt: '2026-11-24',
+    },
+    {
+      number: 2497,
+      title: 'chore(guide-stats): drop the unproducible degraded denominator source',
+      mergedAt: '2026-11-24',
+    },
+    {
+      number: 2495,
+      title: 'fix(guided): dismiss the final box when the user performs the final action',
+      mergedAt: '2026-11-24',
+    },
+    {
+      number: 2498,
+      title: 'test(e2e): drop manifest/catalog comparisons that cannot differ',
+      mergedAt: '2026-11-24',
+    },
+    {
+      number: 2499,
+      title: 'feat(telemetry): measure the custom-guide catalogue and count locked milestones',
+      mergedAt: '2026-11-24',
+    },
+    { number: 2623, title: 'i18n(nl-NL): restore key parity with en-US', mergedAt: '2026-12-03' },
+    { number: 2624, title: 'i18n(sv-SE): restore key parity with en-US', mergedAt: '2026-12-03' },
   ],
-  'konflux-ci/coverport': [
+  'grafana/grafana-zabbix': [
+    {
+      number: 2668,
+      title: 'docs: redirect the old versioned installation URLs to the docs home',
+      mergedAt: '2026-12-02',
+    },
+  ],
+  'fullsend-ai/coverport': [
     {
       number: 113,
       title: 'test(#110): add unit tests for coverage-jira-tasks URL helpers',

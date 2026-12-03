@@ -172,6 +172,6 @@ export const skillEvidence: Record<string, string[]> = {
   'Distributed Tracing': [CHAT],
   Jenkins: [SOCKET],
   Postman: [API_SUITE],
-  Git: ['41 merged open-source PRs'],
-  GitHub: ['41 merged open-source PRs'],
+  Git: ['50 merged open-source PRs'],
+  GitHub: ['50 merged open-source PRs'],
 }
