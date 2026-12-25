@@ -15,21 +15,21 @@ work rather than decoration: the hero is the chat server's message path, ending 
 events out to other replicas.
 
 Content comes from the resume in [`public/resume.pdf`](public/resume.pdf). The pull-request
-explanations are paraphrased from each PR's own description on GitHub, and the socket server and
-CodeCompass cards from those repositories' READMEs.
+explanations are paraphrased from each PR's own description on GitHub, and the REST API Testing
+Suite, PES Bike Parking, socket server and CodeCompass cards from those repositories' READMEs.
 
 ## Sections
 
-| Section            | What it shows                                                                                                      |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| Hero               | Role, one-line pitch, roles of interest, and a 3D distributed-system scene                                         |
-| Impact             | 50 merged PRs · 9 projects · 413 GoogleTest tests · 13 ng-log PRs · 7 google/benchmark PRs                         |
-| About              | Short summary and an at-a-glance card: role, focus, differentiator, featured and current project                   |
-| Open Source        | Contribution graph, featured ng-log and google/benchmark cards, and a project → PR → problem → fix explorer        |
-| Projects           | Real-Time Chat Server (3D architecture), DeployX (animated pipeline, in progress), Rakshak, REST API Testing Suite |
-| Skills             | Seven skill clusters; selecting a skill shows where it is used on the page                                         |
-| Timeline           | ICSE 2020 · HSC 2023 · B.Tech 2023 · current work · 2027                                                           |
-| Education, Contact | The B.Tech, then email, GitHub, LinkedIn, LeetCode and the resume                                                  |
+| Section            | What it shows                                                                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Hero               | Role, one-line pitch, roles of interest, and a 3D distributed-system scene                                                           |
+| Impact             | 50 merged PRs · 9 projects · 413 GoogleTest tests · 13 ng-log PRs · 7 google/benchmark PRs                                           |
+| About              | Short summary and an at-a-glance card: role, focus, differentiator, featured and current project                                     |
+| Open Source        | Contribution graph, featured ng-log and google/benchmark cards, and a project → PR → problem → fix explorer                          |
+| Projects           | Real-Time Chat Server (3D architecture), DeployX (animated pipeline, in progress), Rakshak, REST API Testing Suite, PES Bike Parking |
+| Skills             | Seven skill clusters; selecting a skill shows where it is used on the page                                                           |
+| Timeline           | ICSE 2020 · HSC 2023 · B.Tech 2023 · current work · 2027                                                                             |
+| Education, Contact | The B.Tech, then email, GitHub, LinkedIn, LeetCode and the resume                                                                    |
 
 ## Screenshots
 

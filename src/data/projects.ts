@@ -1,5 +1,5 @@
-// The first three projects are the resume's "Projects" block, in its own
-// words. The socket server and CodeCompass come from their repositories' READMEs.
+// The chat server, DeployX and Rakshak follow the resume's wording. The others
+// come from their repositories' READMEs.
 
 import type { NodeKind } from '../three/layout'
 
@@ -260,29 +260,76 @@ export const projects: Project[] = [
   {
     id: 'api-testing',
     title: 'REST API Testing Suite',
-    tagline: 'Reproducible, CI-enforced API regression testing',
+    tagline: 'Add your API’s address and see whether it works',
     tier: 'supporting',
     repo: 'https://github.com/devtejasx/rest-api-testing-suite',
-    tech: ['Node.js', 'PostgreSQL', 'Docker', 'GitHub Actions', 'Postman'],
+    live: 'https://rest-api-testing-suite.vercel.app',
+    tech: [
+      'React',
+      'TypeScript',
+      'Node.js/Express',
+      'PostgreSQL',
+      'Docker',
+      'GitHub Actions',
+      'Postman',
+    ],
     summary:
-      'API tests are only useful if a failure means the code is wrong. This suite makes every run start from the same state and runs on every push.',
+      'A website that checks whether an API works. Users sign up, enter an address or upload a Postman file, and see what passed, what failed and why.',
     bullets: [
-      'Containerized the service and a seeded PostgreSQL test database with Docker for reproducible runs, eliminating false failures from local data drift.',
-      'Automated schema, status-code, and response-time assertions across all endpoints, running on every push in GitHub Actions to catch regressions before merge.',
+      'Built a full-stack dashboard that runs real Postman/Newman tests and saves every result: 36 requests and 91 checks, run on every push in GitHub Actions.',
+      'Let any user check their own API by address or Postman file, with saved keys encrypted and each user limited to their own APIs.',
+      'Blocked requests to private networks at connection time, including through redirects and DNS, so the public server cannot be used to reach internal systems.',
     ],
     story: [
-      { label: 'Problem', text: 'Local data drift produced false test failures.' },
       {
-        label: 'Approach',
-        text: 'The service and a seeded PostgreSQL test database run in Docker, so every run starts from the same state.',
+        label: 'Your own API',
+        text: 'Enter an address or upload a Postman file. The result says what failed and why, such as a wrong status code or a missing key.',
       },
       {
-        label: 'Checks',
-        text: 'Schema, status-code and response-time assertions across all endpoints.',
+        label: 'Real test runs',
+        text: 'The dashboard starts real Postman/Newman runs and saves every result: 36 requests and 91 checks.',
       },
       {
-        label: 'Result',
-        text: 'The suite runs on every push in GitHub Actions and catches regressions before merge.',
+        label: 'Safety',
+        text: 'Uploaded scripts are never run, saved keys are encrypted, and private network addresses are refused, even through redirects and DNS.',
+      },
+      {
+        label: 'Reproducible',
+        text: 'The service and a seeded PostgreSQL database run in Docker, and the suite runs on every push in GitHub Actions.',
+      },
+    ],
+  },
+  {
+    id: 'bike-parking',
+    title: 'PES Bike Parking',
+    tagline: 'Parking spots by leaving time, so early leavers don’t get blocked',
+    tier: 'supporting',
+    repo: 'https://github.com/devtejasx/pes-bike-parking',
+    live: 'https://pes-bike-parking.vercel.app',
+    tech: ['Python', 'HTML/CSS', 'Vercel'],
+    summary:
+      'A tool for the parking guard at PES University. It asks when a rider leaves and shows the exact spot to park at, so a bike is rarely placed in front of one that leaves earlier.',
+    bullets: [
+      'Spoke to the guard and asked 20 riders from 6 departments about their trip: 14 of the 20 had to move a bike to get out.',
+      'Wrote a simulation comparing five ways of parking. It showed that my first rule was no better than no order, so I replaced it.',
+      'Built the guard’s phone-friendly screen, a printable gate sign for the 8 AM rush, and an online version with made-up bikes, in Python with no extra packages.',
+    ],
+    story: [
+      {
+        label: 'Problem',
+        text: 'Bikes park in any order, so early leavers get stuck. Of 20 riders I asked, 14 had to move a bike to get out.',
+      },
+      {
+        label: 'First try',
+        text: 'My first rule put early leavers nearest the exit. A simulation showed it was no better than no order, so I replaced it.',
+      },
+      {
+        label: 'New rule',
+        text: 'Late leavers go to the back of a line and early leavers in front. In the simulation with 300 bikes, riders move 0.12 bikes on average instead of 0.75.',
+      },
+      {
+        label: 'For the guard',
+        text: 'A phone-friendly screen that shows the spot, and a printed gate sign for the 8 AM rush, when one guard cannot ask everyone.',
       },
     ],
   },

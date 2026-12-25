@@ -37,6 +37,8 @@ const evidenceTarget = (name: string) => {
       return '#project-deployx'
     case 'REST API Testing Suite':
       return '#project-api-testing'
+    case 'PES Bike Parking':
+      return '#project-bike-parking'
     case 'Load-Balanced C++ Socket Server':
       return '#project-socket-server'
     case 'Rakshak — AI Voice Safety Call':

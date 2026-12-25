@@ -117,6 +117,7 @@ const API_SUITE = 'REST API Testing Suite'
 const CODECOMPASS = 'CodeCompass'
 const SOCKET = 'Load-Balanced C++ Socket Server'
 const RAKSHAK = 'Rakshak — AI Voice Safety Call'
+const BIKES = 'PES Bike Parking'
 export const INTERNSHIP = '7XLabs internship'
 
 /**
@@ -136,19 +137,19 @@ export const skillEvidence: Record<string, string[]> = {
   'Undefined behavior': ['google/benchmark', 'ng-log'],
   // Backend & Databases
   'Node.js': [DEPLOYX, API_SUITE, INTERNSHIP],
-  'Express.js': [DEPLOYX],
+  'Express.js': [DEPLOYX, API_SUITE],
   'Next.js': [CODECOMPASS, INTERNSHIP],
   Firebase: [INTERNSHIP],
   'REST APIs': [CHAT, DEPLOYX, API_SUITE, RAKSHAK],
   'API Design': [CHAT],
-  'JWT Authentication': [CHAT],
+  'JWT Authentication': [CHAT, API_SUITE],
   PostgreSQL: [CHAT, DEPLOYX, API_SUITE],
   Redis: [CHAT, DEPLOYX],
   // Languages
   'C++17/20': [CHAT, 'ng-log', 'google/benchmark', 'D2MOO'],
-  Python: ['Kornia', 'PySTAC'],
+  Python: [BIKES, 'Kornia', 'PySTAC'],
   SQL: [CHAT, DEPLOYX],
-  TypeScript: [CODECOMPASS, 'grafana-pathfinder-app', INTERNSHIP],
+  TypeScript: [API_SUITE, CODECOMPASS, 'grafana-pathfinder-app', INTERNSHIP],
   'JavaScript (ES6+)': [DEPLOYX],
   // Networking
   HTTP: [CHAT],

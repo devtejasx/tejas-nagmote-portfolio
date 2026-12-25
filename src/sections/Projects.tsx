@@ -149,6 +149,20 @@ function DeployX({ project }: { project: Project }) {
   )
 }
 
+function LiveLink({ project }: { project: Project }) {
+  if (!project.live) return null
+  return (
+    <ButtonLink
+      href={project.live}
+      external
+      variant="ghost"
+      icon={<ArrowUpRight size={18} aria-hidden="true" />}
+    >
+      Live demo
+    </ButtonLink>
+  )
+}
+
 function Supporting({ project }: { project: Project }) {
   return (
     <TiltCard as="article" className="project project--supporting glass" maxTilt={2}>
@@ -159,6 +173,7 @@ function Supporting({ project }: { project: Project }) {
         <Badges items={project.tech} label={`${project.title} technologies`} />
         <div className="project__actions">
           <SourceLink project={project} />
+          <LiveLink project={project} />
         </div>
       </div>
       <ol className="story">
@@ -189,22 +204,14 @@ function Compact({ project }: { project: Project }) {
             Source
           </ButtonLink>
         )}
-        {project.live && (
-          <ButtonLink
-            href={project.live}
-            external
-            variant="ghost"
-            icon={<ArrowUpRight size={18} aria-hidden="true" />}
-          >
-            Live demo
-          </ButtonLink>
-        )}
+        <LiveLink project={project} />
       </div>
     </TiltCard>
   )
 }
 
 export function Projects() {
+  const supporting = projects.filter((p) => p.tier === 'supporting')
   const more = projects.filter((p) => p.tier === 'more')
   return (
     <section id="projects" className="section projects" aria-labelledby="projects-title">
@@ -229,15 +236,11 @@ export function Projects() {
           <Reveal>
             <DeployX project={projectById('deployx')} />
           </Reveal>
-          <Reveal>
-            <Supporting project={projectById('rakshak')} />
-          </Reveal>
-          <Reveal>
-            <Supporting project={projectById('api-testing')} />
-          </Reveal>
-          <Reveal>
-            <Supporting project={projectById('socket-server')} />
-          </Reveal>
+          {supporting.map((project) => (
+            <Reveal key={project.id}>
+              <Supporting project={project} />
+            </Reveal>
+          ))}
           {more.length > 0 && (
             <Reveal className="projects__more">
               <h3 className="projects__more-title">More projects</h3>
