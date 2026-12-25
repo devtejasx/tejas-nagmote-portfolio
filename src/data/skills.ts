@@ -1,6 +1,6 @@
 // The resume's "Technical Skills" (Downloads/Tejas_Nagmote_SDE_Resume.pdf,
-// 2026-11-22), in its own seven groups, plus a few skills the site already
-// showed. Each skill can list where it is demonstrated on this site
+// 2026-11-22), plus AI, frontend and other skills
+// used in the public repositories. Each skill can list where it is demonstrated on this site
 // ("evidence"); the test suite checks that every evidence entry names a real
 // project, open-source repository or the internship.
 
@@ -36,7 +36,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       'Node.js',
       'Express.js',
-      'Next.js',
+      'FastAPI',
       'Firebase',
       'REST APIs',
       'API Design',
@@ -48,10 +48,28 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
+    id: 'ai',
+    title: 'AI & Machine Learning',
+    tag: 'ai',
+    skills: [
+      'LLM agents',
+      'Local models (Ollama)',
+      'Model evaluation',
+      'scikit-learn',
+      'Text classification',
+    ],
+  },
+  {
+    id: 'frontend',
+    title: 'Frontend',
+    tag: 'ui',
+    skills: ['React', 'Next.js', 'Tailwind CSS', 'Three.js', 'Vite'],
+  },
+  {
     id: 'languages',
     title: 'Languages',
     tag: 'lang',
-    skills: ['C++17/20', 'Python', 'SQL', 'TypeScript', 'JavaScript (ES6+)'],
+    skills: ['C++17/20', 'Python', 'SQL', 'TypeScript', 'JavaScript (ES6+)', 'Go'],
   },
   {
     id: 'networking',
@@ -101,6 +119,8 @@ export const skillCategories: SkillCategory[] = [
       'GitHub Actions',
       'Jenkins',
       'Docker',
+      'Kubernetes',
+      'k6 load testing',
       'AWS EC2',
       'AWS RDS',
       'Prometheus',
@@ -118,6 +138,12 @@ const CODECOMPASS = 'CodeCompass'
 const SOCKET = 'Load-Balanced C++ Socket Server'
 const RAKSHAK = 'Rakshak — AI Voice Safety Call'
 const BIKES = 'PES Bike Parking'
+const CI_PREDICTOR = 'CI Failure Predictor'
+const HINDSIGHT = 'Hindsight'
+const HALCYON = 'Halcyon Call Agent'
+const JOB_HUNTER = 'Job Hunter'
+const SIGNAL_STACK = 'Signal Stack'
+const THIS_SITE = 'This website'
 export const INTERNSHIP = '7XLabs internship'
 
 /**
@@ -138,19 +164,32 @@ export const skillEvidence: Record<string, string[]> = {
   // Backend & Databases
   'Node.js': [DEPLOYX, API_SUITE, INTERNSHIP],
   'Express.js': [DEPLOYX, API_SUITE],
-  'Next.js': [CODECOMPASS, INTERNSHIP],
+  FastAPI: [CI_PREDICTOR, JOB_HUNTER, SIGNAL_STACK],
   Firebase: [INTERNSHIP],
   'REST APIs': [CHAT, DEPLOYX, API_SUITE, RAKSHAK],
   'API Design': [CHAT],
   'JWT Authentication': [CHAT, API_SUITE],
-  PostgreSQL: [CHAT, DEPLOYX, API_SUITE],
+  PostgreSQL: [CHAT, DEPLOYX, API_SUITE, HALCYON, JOB_HUNTER],
   Redis: [CHAT, DEPLOYX],
+  // AI & Machine Learning
+  'LLM agents': [HALCYON, RAKSHAK, SIGNAL_STACK],
+  'Local models (Ollama)': [HALCYON, HINDSIGHT],
+  'Model evaluation': [HINDSIGHT, CI_PREDICTOR],
+  'scikit-learn': [CI_PREDICTOR, SIGNAL_STACK],
+  'Text classification': [CI_PREDICTOR, HALCYON],
+  // Frontend
+  React: [API_SUITE, DEPLOYX, 'grafana-pathfinder-app', THIS_SITE],
+  'Next.js': [CODECOMPASS, INTERNSHIP],
+  'Tailwind CSS': [API_SUITE],
+  'Three.js': [THIS_SITE],
+  Vite: [API_SUITE, THIS_SITE],
   // Languages
   'C++17/20': [CHAT, 'ng-log', 'google/benchmark', 'D2MOO'],
-  Python: [BIKES, 'Kornia', 'PySTAC'],
+  Python: [CI_PREDICTOR, HINDSIGHT, HALCYON, BIKES, 'Kornia', 'PySTAC'],
   SQL: [CHAT, DEPLOYX],
   TypeScript: [API_SUITE, CODECOMPASS, 'grafana-pathfinder-app', INTERNSHIP],
   'JavaScript (ES6+)': [DEPLOYX],
+  Go: ['grafana/tanka', 'grafana-pathfinder-app'],
   // Networking
   HTTP: [CHAT],
   'POSIX sockets': [SOCKET],
@@ -166,13 +205,15 @@ export const skillEvidence: Record<string, string[]> = {
   'clang-tidy': [CHAT, 'D2MOO'],
   CMake: [CHAT, 'ng-log'],
   GoogleTest: [CHAT],
-  Docker: [CHAT, DEPLOYX, API_SUITE, SOCKET],
-  'GitHub Actions': [CHAT, DEPLOYX, API_SUITE],
+  Docker: [CHAT, DEPLOYX, API_SUITE, SOCKET, CI_PREDICTOR],
+  Kubernetes: [CHAT, 'grafana/tanka'],
+  'k6 load testing': [CHAT],
+  'GitHub Actions': [CHAT, DEPLOYX, API_SUITE, CI_PREDICTOR],
   Prometheus: [CHAT],
   Observability: [CHAT],
   'Distributed Tracing': [CHAT],
   Jenkins: [SOCKET],
   Postman: [API_SUITE],
-  Git: ['50 merged open-source PRs'],
-  GitHub: ['50 merged open-source PRs'],
+  Git: ['60 merged open-source PRs'],
+  GitHub: ['60 merged open-source PRs'],
 }

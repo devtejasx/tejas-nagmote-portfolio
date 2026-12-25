@@ -3,6 +3,8 @@ import { animate, useInView, useReducedMotion } from 'motion/react'
 
 interface CounterProps {
   value: number
+  /** Shown right after the number, e.g. "K". */
+  suffix?: string
   duration?: number
   className?: string
 }
@@ -11,7 +13,7 @@ interface CounterProps {
  * Counts up to `value` when scrolled into view. The final number is always in
  * the accessible text, so screen readers never hear intermediate values.
  */
-export function Counter({ value, duration = 1.6, className }: CounterProps) {
+export function Counter({ value, suffix = '', duration = 1.6, className }: CounterProps) {
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.6 })
   const reduced = useReducedMotion()
@@ -38,7 +40,11 @@ export function Counter({ value, duration = 1.6, className }: CounterProps) {
       <span ref={ref} aria-hidden="true">
         0
       </span>
-      <span className="sr-only">{value}</span>
+      {suffix && <span aria-hidden="true">{suffix}</span>}
+      <span className="sr-only">
+        {value}
+        {suffix}
+      </span>
     </span>
   )
 }

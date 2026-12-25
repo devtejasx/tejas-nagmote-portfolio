@@ -10,9 +10,9 @@ import { kornia } from './recognition'
 import { timeline } from './timeline'
 
 describe('open-source data matches GitHub', () => {
-  it('counts 50 merged PRs across 9 projects', () => {
-    expect(totalMergedPullRequests).toBe(50)
-    expect(openSourceProjects).toHaveLength(9)
+  it('counts 60 merged PRs across 10 projects', () => {
+    expect(totalMergedPullRequests).toBe(60)
+    expect(openSourceProjects).toHaveLength(10)
   })
 
   it('keeps the per-project merged counts', () => {
@@ -23,7 +23,8 @@ describe('open-source data matches GitHub', () => {
       'ng-log': 13,
       'google/benchmark': 7,
       D2MOO: 9,
-      'grafana-pathfinder-app': 14,
+      'grafana-pathfinder-app': 20,
+      'grafana/tanka': 4,
       'grafana-zabbix': 1,
       Kornia: 2,
       coverport: 1,
@@ -119,24 +120,23 @@ describe('experience', () => {
 
 describe('impact stats', () => {
   const statFor = (label: string) => stats.find((s) => s.label === label)?.value
-  const prsIn = (name: string) =>
-    openSourceProjects.find((p) => p.name === name)?.pullRequests.length
+
+  const sum = (wanted: (p: (typeof openSourceProjects)[number]) => boolean) =>
+    openSourceProjects.filter(wanted).reduce((n, p) => n + p.pullRequests.length, 0)
 
   it('matches the per-project PR data', () => {
-    expect(statFor('ng-log PRs')).toBe(prsIn('ng-log'))
-    expect(statFor('google/benchmark PRs')).toBe(prsIn('google/benchmark'))
-  })
-
-  it('shows exactly the five resume figures', () => {
-    expect(stats.map((s) => s.value)).toEqual([50, 9, 413, 13, 7])
+    expect(statFor('PRs in C and C++')).toBe(sum((p) => ['C', 'C++'].includes(p.language)))
+    expect(statFor('PRs at Grafana')).toBe(sum((p) => p.repo.startsWith('grafana/')))
   })
 })
 
 describe('skills', () => {
-  it("uses the resume's seven skill groups", () => {
+  it('shows the nine skill groups in grid order', () => {
     expect(skillCategories.map((c) => c.title)).toEqual([
       'Systems & OS',
       'Backend & Databases',
+      'AI & Machine Learning',
+      'Frontend',
       'Languages',
       'Networking',
       'Embedded',
@@ -151,7 +151,8 @@ describe('skill evidence', () => {
     ...projects.map((p) => p.title),
     ...openSourceProjects.map((p) => p.name),
     INTERNSHIP,
-    '50 merged open-source PRs',
+    '60 merged open-source PRs',
+    'This website',
   ])
 
   it('only points at real projects and repositories', () => {

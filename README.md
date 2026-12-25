@@ -9,27 +9,27 @@ undergraduate at PES University.
 
 The site is built to answer five questions in the first screens: who Tejas is (a C++ systems
 and backend engineer), what he builds (backend and distributed systems), what sets him apart
-(50 merged pull requests across 9 external open-source projects), his best project (a real-time
+(60 merged pull requests across 10 external open-source projects), his best project (a real-time
 C++ chat server) and what he is building now (DeployX). The 3D visuals are diagrams of that
 work rather than decoration: the hero is the chat server's message path, ending in Redis fanning
 events out to other replicas.
 
 Content comes from the resume in [`public/resume.pdf`](public/resume.pdf). The pull-request
-explanations are paraphrased from each PR's own description on GitHub, and the REST API Testing
-Suite, PES Bike Parking, socket server and CodeCompass cards from those repositories' READMEs.
+explanations are paraphrased from each PR's own description on GitHub, and the chat server
+load test and all other project cards from those repositories' READMEs.
 
 ## Sections
 
-| Section            | What it shows                                                                                                                        |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Hero               | Role, one-line pitch, roles of interest, and a 3D distributed-system scene                                                           |
-| Impact             | 50 merged PRs · 9 projects · 413 GoogleTest tests · 13 ng-log PRs · 7 google/benchmark PRs                                           |
-| About              | Short summary and an at-a-glance card: role, focus, differentiator, featured and current project                                     |
-| Open Source        | Contribution graph, featured ng-log and google/benchmark cards, and a project → PR → problem → fix explorer                          |
-| Projects           | Real-Time Chat Server (3D architecture), DeployX (animated pipeline, in progress), Rakshak, REST API Testing Suite, PES Bike Parking |
-| Skills             | Seven skill clusters; selecting a skill shows where it is used on the page                                                           |
-| Timeline           | ICSE 2020 · HSC 2023 · B.Tech 2023 · current work · 2027                                                                             |
-| Education, Contact | The B.Tech, then email, GitHub, LinkedIn, LeetCode and the resume                                                                    |
+| Section            | What it shows                                                                                                                                 |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hero               | Role, one-line pitch, roles of interest, and a 3D distributed-system scene                                                                    |
+| Impact             | 60 merged PRs · 10 projects · 30 in C/C++ · 25 at Grafana · 350K messages none lost · links to every live demo                                |
+| About              | Short summary and an at-a-glance card: role, focus, differentiator, featured and current project                                              |
+| Open Source        | Contribution graph, featured ng-log and google/benchmark cards, and a project → PR → problem → fix explorer                                   |
+| Projects           | Real-Time Chat Server (3D architecture), DeployX (animated pipeline, in progress), CI Failure Predictor, Hindsight, Halcyon, Rakshak and more |
+| Skills             | Seven skill clusters; selecting a skill shows where it is used on the page                                                                    |
+| Timeline           | ICSE 2020 · HSC 2023 · B.Tech 2023 · current work · 2027                                                                                      |
+| Education, Contact | The B.Tech, then email, GitHub, LinkedIn, LeetCode and the resume                                                                             |
 
 ## Screenshots
 
@@ -55,7 +55,7 @@ Suite, PES Bike Parking, socket server and CodeCompass cards from those reposito
 - **3D hero.** A React Three Fiber scene of the chat server's message path: client → REST/WebSocket
   → C++ service → PostgreSQL, and service → Redis → two backend replicas, with packets moving along
   each link and pointer parallax.
-- **Open-source explorer.** A GitHub-style contribution graph of the 50 merge dates feeds a
+- **Open-source explorer.** A GitHub-style contribution graph of the 60 merge dates feeds a
   three-pane explorer: pick a project, then a PR, and read the problem and the fix. Filters group
   the PRs by kind (concurrency, memory safety, undefined behaviour, correctness, build, testing,
   docs). Every PR links to the merged PR on GitHub.

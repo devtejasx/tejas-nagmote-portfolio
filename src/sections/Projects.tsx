@@ -80,13 +80,22 @@ function Featured({ project }: { project: Project }) {
           <Badges items={project.tech} label={`${project.title} technologies`} />
           <div className="project__actions">
             <SourceLink project={project} />
+            <LiveLink project={project} />
             <Details project={project} />
           </div>
         </div>
-        <p className="project__tests">
-          <span className="project__tests-value gradient-text">413</span>
-          <span className="project__tests-label">GoogleTest tests in GitHub Actions CI</span>
-        </p>
+        <div className="project__proof">
+          <p className="project__tests">
+            <span className="project__tests-value gradient-text">350K</span>
+            <span className="project__tests-label">
+              messages from 200 connected users in one load test, none lost
+            </span>
+          </p>
+          <p className="project__tests">
+            <span className="project__tests-value gradient-text">436</span>
+            <span className="project__tests-label">GoogleTest tests in GitHub Actions CI</span>
+          </p>
+        </div>
       </div>
 
       {project.diagram && (
@@ -169,6 +178,12 @@ function Supporting({ project }: { project: Project }) {
       <div id={`project-${project.id}`} className="project__intro">
         <h3 className="project__title project__title--sm">{project.title}</h3>
         <p className="project__tagline">{project.tagline}</p>
+        {project.metric && (
+          <p className="project__metric">
+            <span className="project__metric-value gradient-text">{project.metric.value}</span>
+            <span className="project__metric-label">{project.metric.label}</span>
+          </p>
+        )}
         <p className="project__summary">{project.summary}</p>
         <Badges items={project.tech} label={`${project.title} technologies`} />
         <div className="project__actions">
@@ -194,7 +209,9 @@ function Supporting({ project }: { project: Project }) {
 function Compact({ project }: { project: Project }) {
   return (
     <TiltCard as="article" className="project project--compact glass" maxTilt={4}>
-      <h4 className="project__title project__title--xs">{project.title}</h4>
+      <h4 id={`project-${project.id}`} className="project__title project__title--xs">
+        {project.title}
+      </h4>
       <p className="project__tagline">{project.tagline}</p>
       <p className="project__summary">{project.summary}</p>
       <Badges items={project.tech} label={`${project.title} technologies`} />
@@ -223,9 +240,9 @@ export function Projects() {
           title="Things I've built."
         >
           <p>
-            A distributed C++ backend, a deployment platform in progress, an AI voice safety call
-            built at the Talkdesk AI Hackday, the testing setup behind them, and a load-balanced C++
-            socket server. Select any component to see how it works.
+            A distributed C++ backend first, then the tools I built to answer questions I had: is
+            this failure real, would a reviewer have caught it, does this API work? Each card shows
+            one result and the decisions behind it.
           </p>
         </SectionHeading>
 

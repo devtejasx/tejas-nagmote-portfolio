@@ -1,5 +1,6 @@
 // The chat server, DeployX and Rakshak follow the resume's wording. The others
-// come from their repositories' READMEs.
+// come from their repositories' READMEs. The chat server's 350,000-message load
+// test is described on its live demo.
 
 import type { NodeKind } from '../three/layout'
 
@@ -50,6 +51,8 @@ export interface Project {
   repo?: string
   /** Shown instead of the source link when there is no public repository. */
   privateNote?: string
+  /** One number worth remembering, with what it means. */
+  metric?: { value: string; label: string }
   /** Deployed demo, when there is one. */
   live?: string
   tech: string[]
@@ -72,6 +75,7 @@ export const projects: Project[] = [
     tagline: 'C++20 messaging backend, distributed across replicas',
     tier: 'featured',
     repo: 'https://github.com/devtejasx/realtime-chat-server',
+    live: 'https://realtime-chat-cpp.vercel.app',
     tech: [
       'C++20',
       'CMake',
@@ -88,7 +92,8 @@ export const projects: Project[] = [
       'Architected a C++20 messaging backend in which REST controllers and WebSocket handlers share one service layer, giving every message one code path; supports direct/group chat, presence, typing indicators, read receipts, reactions, and PostgreSQL full-text search.',
       'Distributed real-time delivery across replicas with Redis Pub/Sub fan-out, tagging events with an origin node ID to suppress loops; persisted messages to PostgreSQL before broadcasting.',
       'Secured the API with bcrypt hashing, rotating JWT access/refresh tokens, database-authoritative RBAC, and rate limiting.',
-      'Hardened reliability with circuit breakers and exponential-backoff retries; added Prometheus metrics and W3C distributed tracing; validated with 413 GoogleTest tests in GitHub Actions CI.',
+      'Hardened reliability with circuit breakers and exponential-backoff retries; added Prometheus metrics and W3C distributed tracing; validated with 436 GoogleTest tests in GitHub Actions CI.',
+      'Load-tested on one laptop: 350,000 messages from 200 connected users with none lost, duplicated or out of order; half were delivered within 110 ms and 99% within 402 ms.',
     ],
     capabilities: [
       'Direct chat',
@@ -111,7 +116,7 @@ export const projects: Project[] = [
       'Exponential-backoff retries',
       'Prometheus metrics',
       'W3C distributed tracing',
-      '413 GoogleTest tests in CI',
+      '436 GoogleTest tests in CI',
     ],
     diagram: {
       title: 'Real-Time Chat Server architecture',
@@ -224,9 +229,111 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'ci-failure-predictor',
+    title: 'CI Failure Predictor',
+    tagline: 'Rerun the job, or is the code really broken?',
+    tier: 'supporting',
+    metric: {
+      value: '0.80 AUC',
+      label: 'on 755 later incidents it had never seen. Keyword rules reach 0.61.',
+    },
+    repo: 'https://github.com/devtejasx/ci-failure-predictor',
+    tech: ['Python', 'scikit-learn', 'FastAPI', 'SQLite', 'Docker', 'GitHub Actions'],
+    summary:
+      'A failed CI job may pass on a rerun, or the code may really be broken. This tool collects real failures from GitHub Actions, learns from what happened next, and answers through an API and a GitHub Action.',
+    bullets: [],
+    story: [
+      {
+        label: 'Free labels',
+        text: 'GitHub’s history shows what happened after each failure, so thousands of examples need no labelling by hand.',
+      },
+      {
+        label: 'No leaks',
+        text: 'Data is split by time with a one-day gap, and jobs broken by the same outage count as one incident. Random splits would put near-identical logs on both sides.',
+      },
+      {
+        label: 'Tough baseline',
+        text: 'One baseline never reads the log. It reaches 0.63, which shows the model learned what failures look like and not only which jobs are flaky.',
+      },
+      {
+        label: 'Costly mistakes',
+        text: 'Calling a real bug “just rerun it” is the expensive error, so the tool may answer “unsure”, and does for about half of failures.',
+      },
+    ],
+  },
+  {
+    id: 'hindsight',
+    title: 'Hindsight',
+    tagline: 'Would an AI reviewer have caught the bugs you already shipped?',
+    tier: 'supporting',
+    metric: {
+      value: '14 vs 11',
+      label:
+        'of 37 bugs flagged, before and after each bug was fixed. The reviewer was barely reacting to the bug.',
+    },
+    repo: 'https://github.com/devtejasx/hindsight-review',
+    tech: ['Python', 'Git', 'LLM evaluation', 'Ollama', 'Statistics'],
+    summary:
+      'Replays bugs that real repositories shipped to an AI code reviewer, then replays the same change with the bug already fixed. A reviewer that flags both was not seeing the bug.',
+    bullets: [],
+    story: [
+      {
+        label: 'Question',
+        text: 'A reviewer that comments a lot will sometimes hit the right line by luck. Location alone can’t tell skill from noise.',
+      },
+      {
+        label: 'Fixed twin',
+        text: 'Each buggy commit gets a twin with its later fix grafted in by git merge-tree. The gap between the two is the real signal.',
+      },
+      {
+        label: 'Result',
+        text: 'Tested on click, fsspec and two Grafana projects. No reviewer reacted to the bugs measurably more than to the fixed code.',
+      },
+      {
+        label: 'Own mistake',
+        text: 'Ignoring whitespace while grafting broke the indentation of some twins. A plain linter used as a baseline exposed it.',
+      },
+    ],
+  },
+  {
+    id: 'halcyon',
+    title: 'Halcyon Call Agent',
+    tagline: 'A voice agent whose hard rules live in code, not in the prompt',
+    tier: 'supporting',
+    metric: {
+      value: '94',
+      label: 'tests for the rules it must never break, run without any AI model',
+    },
+    repo: 'https://github.com/devtejasx/halcyon-fde-case',
+    live: 'https://halcyon-call-demo.vercel.app',
+    tech: ['Python', 'LLM agents', 'Ollama', 'PostgreSQL', 'pytest'],
+    summary:
+      'A loan-reminder agent you can talk to in English, Hindi or Hinglish. It began as a hiring case study, and the online demo shows what gets saved at the lender after each call.',
+    bullets: [],
+    story: [
+      {
+        label: 'Rules in code',
+        text: 'Payments, dates and calling hours are checked by code. After 7 pm the model is never even called.',
+      },
+      {
+        label: 'One word',
+        text: '“Kal” can mean tomorrow or yesterday. If the model saves a promise for the wrong day, the code rejects it.',
+      },
+      {
+        label: 'Privacy',
+        text: 'If a family member answers the phone, the agent says nothing about the loan.',
+      },
+      {
+        label: 'Online for free',
+        text: 'A free host can’t run a 7B model, so a small text classifier takes its place there. It got 45 of 50 test sentences right.',
+      },
+    ],
+  },
+  {
     id: 'rakshak',
     title: 'Rakshak — AI Voice Safety Call',
     tagline: 'Talkdesk AI Hackday, Nov 2026 · team of 3',
+    metric: { value: '27', label: 'live tool calls in our first real phone call' },
     tier: 'supporting',
     privateNote: 'Hackathon team repository is private',
     tech: ['Talkdesk AI Agents', 'MCP', 'Studio flows', 'Node.js', 'REST webhooks', 'Render'],
@@ -261,6 +368,7 @@ export const projects: Project[] = [
     id: 'api-testing',
     title: 'REST API Testing Suite',
     tagline: 'Add your API’s address and see whether it works',
+    metric: { value: '91', label: 'checks run on every push, with no manual testing' },
     tier: 'supporting',
     repo: 'https://github.com/devtejasx/rest-api-testing-suite',
     live: 'https://rest-api-testing-suite.vercel.app',
@@ -303,6 +411,10 @@ export const projects: Project[] = [
     id: 'bike-parking',
     title: 'PES Bike Parking',
     tagline: 'Parking spots by leaving time, so early leavers don’t get blocked',
+    metric: {
+      value: '0.75 → 0.12',
+      label: 'bikes moved per rider in a simulation of 300 bikes',
+    },
     tier: 'supporting',
     repo: 'https://github.com/devtejasx/pes-bike-parking',
     live: 'https://pes-bike-parking.vercel.app',
@@ -337,7 +449,7 @@ export const projects: Project[] = [
     id: 'socket-server',
     title: 'Load-Balanced C++ Socket Server',
     tagline: 'Raw POSIX sockets behind an Nginx round-robin load balancer',
-    tier: 'supporting',
+    tier: 'more',
     repo: 'https://github.com/devtejasx/cc-lab_6',
     tech: ['C++', 'POSIX sockets', 'Linux', 'Docker', 'Nginx', 'Jenkins'],
     summary:
@@ -365,6 +477,30 @@ export const projects: Project[] = [
         text: 'An idempotent 3-stage Jenkins pipeline builds the image, runs both backends, and starts and reloads Nginx, from a custom agent image that drives Docker through the host socket.',
       },
     ],
+  },
+  {
+    id: 'job-hunter',
+    title: 'Job Hunter',
+    tagline: 'Which software jobs am I eligible for?',
+    tier: 'more',
+    repo: 'https://github.com/devtejasx/fresher-job-hunter',
+    live: 'https://fresher-job-hunter.vercel.app',
+    tech: ['Python', 'FastAPI', 'PostgreSQL', 'Pydantic'],
+    summary:
+      'Compares your profile with what about 280 companies in India ask for and shows where you can apply. A failed request to a job board is never treated as “no jobs”.',
+    bullets: [],
+  },
+  {
+    id: 'signal-stack',
+    title: 'Signal Stack',
+    tagline: 'Company research that ends in a cited weekly brief',
+    tier: 'more',
+    repo: 'https://github.com/devtejasx/signal-stack',
+    live: 'https://signal-stack-kohl.vercel.app',
+    tech: ['Python', 'FastAPI', 'scikit-learn', 'LLM agents'],
+    summary:
+      'Researches a company, interviews its founder and monitors sources on a schedule. Every statement in the brief must cite a stored source, and statements without one are dropped.',
+    bullets: [],
   },
   {
     id: 'codecompass',

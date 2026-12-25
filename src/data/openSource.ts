@@ -70,10 +70,38 @@ export const openSourceProjects: OpenSourceProject[] = [
     name: 'grafana-pathfinder-app',
     language: 'TypeScript',
     about: 'Grafana Interactive Learning: contextual docs and tutorials inside Grafana.',
-    contributionType: 'Bug fixes',
-    featured: false,
-    highlights: [],
+    contributionType: 'Features · Correctness',
+    featured: true,
+    highlights: [
+      {
+        text: 'Kept the interactive guide visible when a Grafana drawer opens over it.',
+        pullRequest: 2673,
+      },
+      {
+        text: 'Added Markdown import to the guide editor, with a warning for anything it cannot keep.',
+        pullRequest: 2672,
+      },
+    ],
     pullRequests: prs('grafana/grafana-pathfinder-app'),
+  },
+  {
+    repo: 'grafana/tanka',
+    name: 'grafana/tanka',
+    language: 'Go',
+    about: 'Grafana Labs’ configuration tool for Kubernetes, built on Jsonnet.',
+    contributionType: 'CLI · Safety',
+    featured: true,
+    highlights: [
+      {
+        text: 'Made pruning warn before it deletes resources outside the environment’s namespace.',
+        pullRequest: 2369,
+      },
+      {
+        text: 'Fixed import tracking that confused directories sharing a name prefix.',
+        pullRequest: 2366,
+      },
+    ],
+    pullRequests: prs('grafana/tanka'),
   },
   {
     repo: 'grafana/grafana-zabbix',

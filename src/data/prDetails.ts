@@ -326,6 +326,66 @@ export const prDetails: Record<string, PrDetail> = {
       'A shape-changing augmentation such as RandomCrop given a batch_prob mixing applied and skipped rows silently transformed every row, so skipped rows’ labels stopped matching their pixels and inverse() failed with a shape mismatch.',
     fix: 'Raise a ValueError on that path in forward, inverse and the augmentation audit, keeping whole-batch gates and shape-preserving augmentations unchanged. A deliberate breaking change, with tests in float32 and float64.',
   },
+  'grafana/grafana-pathfinder-app#2625': {
+    kind: 'Testing',
+    problem:
+      'A guard rejects writes whose body names a different namespace than the route. No test reached it, so removing the check left the whole Go suite green.',
+    fix: 'Added POST and PUT tests that expect a 403, and confirmed that they fail once the guard is taken out.',
+  },
+  'grafana/grafana-pathfinder-app#2626': {
+    kind: 'Correctness',
+    problem:
+      'The Turkish locale had drifted from English: 35 keys were missing and one was obsolete.',
+    fix: 'Restored key parity with English and removed Turkish from the list of allowed exceptions, so new drift fails the check.',
+  },
+  'grafana/grafana-pathfinder-app#2671': {
+    kind: 'Correctness',
+    problem:
+      'The import drop zone could be focused with the keyboard, but Enter and Space did nothing, so keyboard users could not open the file picker.',
+    fix: 'Handle Enter and Space through the same file input as a click, with tests that fail on the old code.',
+  },
+  'grafana/grafana-pathfinder-app#2672': {
+    kind: 'Feature',
+    problem:
+      'Authors had to rebuild existing Markdown documents block by block in the guide editor.',
+    fix: 'Added an import that splits CommonMark at its headings, warns about content that will not carry over, and can be undone in one step.',
+  },
+  'grafana/grafana-pathfinder-app#2673': {
+    kind: 'Feature',
+    problem:
+      'Saving or inspecting a panel opens a drawer that completely covered the docked guide the learner was following.',
+    fix: 'The guide moves to a floating panel while a drawer covers it and docks again afterwards, unless the learner has moved it themselves.',
+  },
+  'grafana/grafana-pathfinder-app#2775': {
+    kind: 'Correctness',
+    problem:
+      'The restart controls on a finished learning path were native buttons with their own styling instead of Grafana’s components.',
+    fix: 'Switched them to Grafana UI buttons without changing behaviour, and added tests for confirming and cancelling a reset.',
+  },
+  'grafana/tanka#2366': {
+    kind: 'Correctness',
+    problem:
+      '`tk tool importers` compared directories as plain text, so lib/test-1 also matched lib/test-1.something and unrelated environments were reported.',
+    fix: 'Compare whole path segments, with fixtures that reproduce the reported layout.',
+  },
+  'grafana/tanka#2367': {
+    kind: 'Docs',
+    problem:
+      '`tk export -l` reads as if it filtered resources, but it selects environments, so an export could quietly write nothing.',
+    fix: 'Corrected the flag’s help text and pointed the docs to the option that does filter resources.',
+  },
+  'grafana/tanka#2369': {
+    kind: 'Feature',
+    problem:
+      '`tk prune` deletes labelled resources in every namespace, which users did not expect.',
+    fix: 'Print a warning before pruning and list the affected resources that are outside the environment’s namespace.',
+  },
+  'grafana/tanka#2370': {
+    kind: 'Feature',
+    problem:
+      'Values for a Jsonnet configuration could only be passed as flags, which broke commands that do not accept those flags.',
+    fix: 'Read them from TANKA_* environment variables too, with command-line flags taking precedence.',
+  },
 }
 
 export const prKey = (repo: string, number: number) => `${repo}#${number}`

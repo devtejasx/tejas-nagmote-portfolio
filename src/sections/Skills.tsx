@@ -2,9 +2,11 @@ import { useState } from 'react'
 import { AnimatePresence, m } from 'motion/react'
 import {
   BookOpen,
+  BrainCircuit,
   Braces,
   CircuitBoard,
   Cpu,
+  MonitorSmartphone,
   Network,
   Server,
   Wrench,
@@ -13,12 +15,15 @@ import {
 import { fadeUp, staggerChildren } from '../animations/variants'
 import { SectionHeading } from '../components/SectionHeading'
 import { TiltCard } from '../components/TiltCard'
-import { skillCategories, skillEvidence } from '../data/skills'
+import { projects } from '../data/projects'
+import { INTERNSHIP, skillCategories, skillEvidence } from '../data/skills'
 import './Skills.css'
 
 const icons: Record<string, LucideIcon> = {
   systems: Cpu,
   backend: Server,
+  ai: BrainCircuit,
+  frontend: MonitorSmartphone,
   languages: Braces,
   networking: Network,
   embedded: CircuitBoard,
@@ -30,26 +35,11 @@ const wide = new Set(['systems', 'backend', 'tools'])
 
 /** Where on the page each piece of evidence lives. */
 const evidenceTarget = (name: string) => {
-  switch (name) {
-    case 'Real-Time Chat Server':
-      return '#project-realtime-chat'
-    case 'DeployX':
-      return '#project-deployx'
-    case 'REST API Testing Suite':
-      return '#project-api-testing'
-    case 'PES Bike Parking':
-      return '#project-bike-parking'
-    case 'Load-Balanced C++ Socket Server':
-      return '#project-socket-server'
-    case 'Rakshak — AI Voice Safety Call':
-      return '#project-rakshak'
-    case 'CodeCompass':
-      return '#projects'
-    case '7XLabs internship':
-      return '#experience'
-    default:
-      return '#open-source'
-  }
+  const project = projects.find((p) => p.title === name)
+  if (project) return `#project-${project.id}`
+  if (name === INTERNSHIP) return '#experience'
+  if (name === 'This website') return '#home'
+  return '#open-source'
 }
 
 const categoryOf = (skill: string) =>

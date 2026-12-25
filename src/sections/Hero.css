@@ -261,6 +261,20 @@
   margin-top: 30px;
 }
 
+.hero__merged {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  color: var(--text-muted);
+}
+
+.hero__merged svg {
+  flex: none;
+  margin-top: 0.3em;
+  color: #b9c9ff;
+}
+
 .hero__seeking {
   display: flex;
   flex-wrap: wrap;

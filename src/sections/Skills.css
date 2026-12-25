@@ -215,8 +215,7 @@
     grid-template-columns: repeat(4, 1fr);
   }
 
-  .skills__cell:nth-child(1),
-  .skills__cell:nth-child(2) {
+  .skills__cell:nth-child(-n + 4) {
     grid-column: span 2;
   }
 

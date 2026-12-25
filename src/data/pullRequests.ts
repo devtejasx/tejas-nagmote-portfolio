@@ -213,6 +213,54 @@ export const mergedPullRequests: Record<string, MergedPullRequest[]> = {
     },
     { number: 2623, title: 'i18n(nl-NL): restore key parity with en-US', mergedAt: '2026-12-03' },
     { number: 2624, title: 'i18n(sv-SE): restore key parity with en-US', mergedAt: '2026-12-03' },
+    {
+      number: 2625,
+      title: 'test(provider): pin the resource-write body namespace guard',
+      mergedAt: '2026-12-04',
+    },
+    { number: 2626, title: 'i18n(tr-TR): restore key parity with en-US', mergedAt: '2026-12-04' },
+    {
+      number: 2671,
+      title: 'fix(block-editor): open the import file picker from the keyboard',
+      mergedAt: '2026-12-08',
+    },
+    {
+      number: 2672,
+      title: 'feat(block-editor): import CommonMark text as markdown blocks',
+      mergedAt: '2026-12-14',
+    },
+    {
+      number: 2673,
+      title: 'feat(panel): pop the docked guide out while a Grafana drawer covers it',
+      mergedAt: '2026-12-21',
+    },
+    {
+      number: 2775,
+      title: 'refactor(learning-paths): use Grafana UI buttons for the path reset controls',
+      mergedAt: '2026-12-21',
+    },
+  ],
+  'grafana/tanka': [
+    {
+      number: 2366,
+      title: "fix(tool): don't match importers across directories that share a name prefix",
+      mergedAt: '2026-12-22',
+    },
+    {
+      number: 2367,
+      title: 'docs(export): say that -l selects environments, not resources',
+      mergedAt: '2026-12-22',
+    },
+    {
+      number: 2369,
+      title: "feat(prune): warn that pruning is not limited to the environment's namespace",
+      mergedAt: '2026-12-22',
+    },
+    {
+      number: 2370,
+      title: 'feat: set ext vars and top level arguments from environment variables',
+      mergedAt: '2026-12-22',
+    },
   ],
   'grafana/grafana-zabbix': [
     {

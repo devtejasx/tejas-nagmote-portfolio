@@ -1,12 +1,21 @@
 import { m, type Variants } from 'motion/react'
-import { FlaskConical, GitMerge, Gauge, Layers, ScrollText, type LucideIcon } from 'lucide-react'
+import {
+  ArrowUpRight,
+  Bug,
+  GitMerge,
+  Layers,
+  LayoutDashboard,
+  MessagesSquare,
+  type LucideIcon,
+} from 'lucide-react'
 import { revealViewport, staggerChildren } from '../animations/variants'
 import { Counter } from '../components/Counter'
 import { TiltCard } from '../components/TiltCard'
 import { stats } from '../data/profile'
+import { projects } from '../data/projects'
 import './Impact.css'
 
-const icons: LucideIcon[] = [GitMerge, Layers, FlaskConical, ScrollText, Gauge]
+const icons: LucideIcon[] = [GitMerge, Layers, Bug, LayoutDashboard, MessagesSquare]
 
 /** Cards swing up out of the page, like panels rising onto a desk. */
 const rise: Variants = {
@@ -18,6 +27,8 @@ const rise: Variants = {
     transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
   },
 }
+
+const demos = projects.filter((p) => p.live)
 
 export function Impact() {
   return (
@@ -49,7 +60,11 @@ export function Impact() {
                   <span className="impact-card__icon" aria-hidden="true">
                     <Icon size={18} strokeWidth={1.8} />
                   </span>
-                  <Counter value={stat.value} className="impact-card__value gradient-text" />
+                  <Counter
+                    value={stat.value}
+                    suffix={stat.suffix}
+                    className="impact-card__value gradient-text"
+                  />
                   <p className="impact-card__label">{stat.label}</p>
                   <p className="impact-card__context">{stat.context}</p>
                 </TiltCard>
@@ -57,6 +72,23 @@ export function Impact() {
             )
           })}
         </m.ul>
+
+        <nav className="demos" aria-label="Live demos">
+          <p className="demos__title">
+            Don’t take my word for it. <span>Open {demos.length} live projects:</span>
+          </p>
+          <ul className="demos__list">
+            {demos.map((p) => (
+              <li key={p.id}>
+                <a className="demos__link" href={p.live} target="_blank" rel="noopener noreferrer">
+                  {p.title}
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </section>
   )

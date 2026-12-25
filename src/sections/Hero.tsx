@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { m, type Variants } from 'motion/react'
-import { ArrowDown, ArrowRight, Download } from 'lucide-react'
+import { ArrowDown, ArrowRight, Download, GitMerge } from 'lucide-react'
 import { fadeUp, staggerChildren } from '../animations/variants'
 import { LinkIcon } from '../components/BrandIcon'
 import { ButtonLink } from '../components/Button'
@@ -60,6 +60,16 @@ export function Hero() {
 
           <m.p className="hero__lead" variants={fadeUp}>
             {profile.headline}
+          </m.p>
+
+          <m.p className="hero__merged" variants={fadeUp}>
+            <GitMerge size={17} aria-hidden="true" />
+            <span>
+              Code merged into{' '}
+              <a className="text-link" href="#open-source">
+                google/benchmark, Grafana, Kornia and MicroPython
+              </a>
+            </span>
           </m.p>
 
           <m.p className="hero__seeking" variants={fadeUp}>
